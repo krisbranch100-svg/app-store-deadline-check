@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: krisbranch100-svg/app-store-deadline-check@v1
+      - uses: krisbranch100-svg/app-store-deadline-check@main
 ```
 
 The run fails when a rule already in force would block your update. Rules with a future date show as warnings. The full list appears on the run's summary page.
@@ -31,7 +31,7 @@ The run fails when a rule already in force would block your update. Rules with a
 To check 16 KB memory pages, the action needs a finished build. If your workflow makes one, pass it in after the build step:
 
 ```yaml
-      - uses: krisbranch100-svg/app-store-deadline-check@v1
+      - uses: krisbranch100-svg/app-store-deadline-check@main
         with:
           build: android/app/build/outputs/bundle/release/app-release.aab
 ```
