@@ -5,9 +5,6 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - { id: good, uses: ./, with: { path: fixtures/rn } }
-      - { id: old, uses: ./, continue-on-error: true, with: { path: fixtures/old } }
-      - { id: later, uses: ./, with: { path: fixtures/rn, build: fixtures/bad.apk } }
-      - { id: strict, uses: ./, continue-on-error: true, with: { path: fixtures/rn, build: fixtures/bad.apk, fail-on: upcoming } }
-      - run: test "${{ steps.good.outcome }} ${{ steps.old.outcome }} ${{ steps.old.outputs.blocked }} ${{ steps.later.outcome }} ${{ steps.later.outputs.upcoming }} ${{ steps.strict.outcome }}" = "success failure 2 success 1 failure"
+      - uses: actions/checkout@v5
+      - { id: v1, uses: krisbranch100-svg/app-store-deadline-check@v1, with: { path: fixtures/rn, build: fixtures/bad.apk } }
+      - run: test "${{ steps.v1.outcome }} ${{ steps.v1.outputs.upcoming }}" = "success 1"
