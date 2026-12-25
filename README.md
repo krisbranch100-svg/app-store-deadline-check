@@ -23,7 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
-      - uses: krisbranch100-svg/app-store-deadline-check@main
+      - uses: krisbranch100-svg/app-store-deadline-check@v1
 ```
 
 The run fails when a rule already in force would block your update. Rules with a future date show as warnings. The full list appears on the run's summary page.
@@ -31,7 +31,7 @@ The run fails when a rule already in force would block your update. Rules with a
 To check 16 KB memory pages, the action needs a finished build. If your workflow makes one, pass it in after the build step:
 
 ```yaml
-      - uses: krisbranch100-svg/app-store-deadline-check@main
+      - uses: krisbranch100-svg/app-store-deadline-check@v1
         with:
           build: android/app/build/outputs/bundle/release/app-release.aab
 ```
@@ -61,5 +61,11 @@ It also lists the account tasks you need to confirm yourself, such as trader sta
 It doesn't read `app.config.js`, see your store accounts, or cover every store policy. Rules were last checked on December 25, 2026. Each result links to its source.
 
 Found a wrong result? Open an issue with the rule name. Don't attach private project files.
+
+## Support, privacy and licence
+
+- **Support:** open an [issue](https://github.com/krisbranch100-svg/app-store-deadline-check/issues).
+- **Privacy:** nothing is collected. See [PRIVACY.md](PRIVACY.md).
+- **Licence:** [MIT](LICENSE).
 
 Not affiliated with Apple or Google.
