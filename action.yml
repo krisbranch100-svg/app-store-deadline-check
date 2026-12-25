@@ -1,0 +1,24 @@
+name: App store deadline check
+description: Find the App Store and Google Play rules that will block your next app update, with dates and fixes.
+author: krisbranch100-svg
+branding:
+  icon: check-circle
+  color: green
+inputs:
+  path:
+    description: Folder that holds your app's package.json or Gradle files.
+    default: .
+  build:
+    description: Finished .aab or .apk files to check for 16 KB page support, one per line.
+    default: ''
+  fail-on:
+    description: When to fail the run. Use in-force, upcoming or never.
+    default: in-force
+outputs:
+  blocked:
+    description: Number of failed rules already in force.
+  upcoming:
+    description: Number of failed rules with a future date.
+runs:
+  using: node24
+  main: action.js
